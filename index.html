@@ -208,9 +208,9 @@
 
   .entry-hint {
     position: fixed; bottom: max(76px, env(safe-area-inset-bottom) + 58px); left: 50%; transform: translateX(-50%);
-    padding: 5px 14px; border-radius: 999px; background: rgba(8,10,18,0.48); backdrop-filter: blur(10px);
-    font-size: 11.5px; letter-spacing: 0.05em; color: rgba(253,248,239,0.80);
-    pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity 0.8s ease; z-index: 12;
+    padding: 6px 14px; border-radius: 14px; background: rgba(8,10,18,0.52); backdrop-filter: blur(10px);
+    font-size: 11px; line-height: 1.45; letter-spacing: 0.04em; color: rgba(253,248,239,0.82);
+    pointer-events: none; max-width: calc(100vw - 28px); text-align: center; opacity: 0; transition: opacity 0.8s ease; z-index: 12;
   }
   .entry-hint.show { opacity: 1; }
 
@@ -404,7 +404,7 @@
     <button class="rail-btn" id="btnDirector" title="16秒跨年导演剧本 (P)">
       <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
     </button>
-    <button class="rail-btn" id="btnRecord" title="一键录制 16 秒带配乐高清成片 (WebM)">
+    <button class="rail-btn" id="btnRecord" title="一键录制 18 秒带配乐高清成片 (MP4)">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg>
     </button>
     <button class="rail-btn" id="btnMic" title="对着麦克风哈气起雾 / 吹气下雪">
@@ -772,9 +772,49 @@
   // 3. WEB AUDIO MUSIC BOX + RECORDER AUDIO BUS + NEW YEAR CHIMES
   // =========================================================================
   const TRACKS = [
-    { name: '平安夜八音盒', bpm: 108, notes: [[67,1.5],[69,0.5],[67,1],[64,3],[67,1.5],[69,0.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,0.5],[69,1],[67,1.5],[69,0.5],[67,1],[64,3],[74,2],[74,1],[77,1.5],[74,0.5],[71,1],[72,3],[76,3],[72,1.5],[67,0.5],[64,1],[67,1.5],[65,0.5],[62,1],[60,4]], bass: [48,48,55,48,53,48,55,48,55,48] },
-    { name: '雪球铃铛', bpm: 146, notes: [[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],[65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],[65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[67,1],[67,1],[65,1],[62,1],[60,4]], bass: [48,48,48,53,48,50,55,48] },
-    { name: '友谊地久天长(跨年)', bpm: 102, notes: [[60,1],[65,1.5],[64,0.5],[65,1],[69,1],[67,1.5],[65,0.5],[67,1],[69,1],[65,1.5],[65,0.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,0.5],[69,1],[65,1],[67,1.5],[65,0.5],[67,1],[69,1],[65,1.5],[62,0.5],[62,1],[60,1],[65,3]], bass: [53,53,48,53,58,53,48,53] }
+    { name: '🧧 春节序曲·贺岁', bpm: 138, notes: [
+      [72,0.5],[74,0.5],[76,1],[79,0.5],[76,0.5],[74,0.5],[72,0.5],
+      [74,1],[76,0.5],[74,0.5],[72,1],[69,1],
+      [72,0.5],[74,0.5],[76,0.5],[79,0.5],[81,1],[79,1],
+      [76,0.5],[79,0.5],[76,0.5],[74,0.5],[72,2],
+      [79,0.5],[81,0.5],[84,1],[81,0.5],[79,0.5],[76,1],
+      [74,0.5],[76,0.5],[79,1],[76,0.5],[74,0.5],[72,1],
+      [69,0.5],[72,0.5],[74,0.5],[76,0.5],[79,1],[74,1],
+      [72,0.5],[74,0.5],[76,1],[72,2]
+    ], bass: [48,55,53,48,57,55,53,48] },
+    { name: '🏮 贺新年·花灯', bpm: 124, notes: [
+      [67,1],[69,0.5],[67,0.5],[64,1],[60,1],
+      [67,1],[69,0.5],[67,0.5],[64,2],
+      [72,1],[72,0.5],[74,0.5],[76,1],[72,1],
+      [74,1],[72,0.5],[69,0.5],[67,2],
+      [76,1],[76,0.5],[74,0.5],[72,1],[69,1],
+      [67,1],[69,0.5],[72,0.5],[74,2],
+      [76,1],[74,0.5],[72,0.5],[69,1],[67,1],
+      [64,1],[67,1],[60,2]
+    ], bass: [48,48,53,55,48,53,55,48] },
+    { name: '🧨 恭喜恭喜·新春', bpm: 132, notes: [
+      [64,0.5],[64,0.5],[67,1],[69,1],[67,1],
+      [64,0.5],[64,0.5],[67,1],[69,2],
+      [72,1],[72,0.5],[71,0.5],[69,1],[67,1],
+      [64,1],[67,1],[64,2],
+      [69,0.5],[69,0.5],[72,1],[71,0.5],[69,0.5],[67,1],
+      [64,0.5],[64,0.5],[67,1],[69,2],
+      [72,0.5],[72,0.5],[74,1],[72,0.5],[71,0.5],[69,1],
+      [67,0.5],[64,0.5],[62,1],[64,2]
+    ], bass: [52,57,48,52,57,52,48,52] },
+    { name: '✨ 步步高·流金', bpm: 142, notes: [
+      [67,0.5],[69,0.5],[72,1],[74,0.5],[76,0.5],[79,1],
+      [76,0.5],[74,0.5],[72,0.5],[69,0.5],[67,2],
+      [72,0.5],[74,0.5],[76,1],[79,0.5],[81,0.5],[84,1],
+      [81,0.5],[79,0.5],[76,0.5],[74,0.5],[72,2],
+      [79,0.5],[76,0.5],[74,0.5],[72,0.5],[74,1],[76,1],
+      [79,0.5],[81,0.5],[79,0.5],[76,0.5],[74,2],
+      [72,0.5],[74,0.5],[76,0.5],[79,0.5],[81,1],[79,1],
+      [76,0.5],[74,0.5],[72,1],[72,2]
+    ], bass: [48,55,48,53,55,48,53,48] },
+    { name: '🥂 友谊地久天长', bpm: 102, notes: [[60,1],[65,1.5],[64,0.5],[65,1],[69,1],[67,1.5],[65,0.5],[67,1],[69,1],[65,1.5],[65,0.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,0.5],[69,1],[65,1],[67,1.5],[65,0.5],[67,1],[69,1],[65,1.5],[62,0.5],[62,1],[60,1],[65,3]], bass: [53,53,48,53,58,53,48,53] },
+    { name: '🎄 平安夜八音盒', bpm: 108, notes: [[67,1.5],[69,0.5],[67,1],[64,3],[67,1.5],[69,0.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,0.5],[69,1],[67,1.5],[69,0.5],[67,1],[64,3],[74,2],[74,1],[77,1.5],[74,0.5],[71,1],[72,3],[76,3],[72,1.5],[67,0.5],[64,1],[67,1.5],[65,0.5],[62,1],[60,4]], bass: [48,48,55,48,53,48,55,48,55,48] },
+    { name: '🔔 雪球铃铛', bpm: 146, notes: [[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],[65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],[65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[67,1],[67,1],[65,1],[62,1],[60,4]], bass: [48,48,48,53,48,50,55,48] }
   ];
 
   class MusicBoxAudio {
@@ -1639,7 +1679,7 @@
   // =========================================================================
   // 7. DYNAMIC PARTICLES + PHOTO-PARTICLE PORTRAIT FIREWORKS + 2027 COUNTDOWN
   // =========================================================================
-  const SNOW_COUNT = 4200, BOKEH_COUNT = 460, FX_MAX = 6200;
+  const SNOW_COUNT = 4200, BOKEH_COUNT = 460, FX_MAX = 9600;
   const DYN_MAX = SNOW_COUNT + BOKEH_COUNT + FX_MAX + REINDEER_PTS.length;
   const dynPosSize = new Float32Array(DYN_MAX * 4), dynColAlpha = new Float32Array(DYN_MAX * 4);
   const dynVao = gl.createVertexArray(); gl.bindVertexArray(dynVao);
@@ -1674,6 +1714,44 @@
 
   const fx = [];
   function pushFx(p) { if (fx.length < FX_MAX) fx.push(p); }
+  const FW_PALETTES = [
+    [[1.0,0.82,0.32],[1.0,0.28,0.36],[1.0,0.96,0.78],[1.0,0.56,0.22]], // Royal Gold & Crimson
+    [[0.36,0.96,1.0],[0.76,0.44,1.0],[1.0,0.88,0.98],[0.24,1.0,0.80]], // Aurora Cyan & Amethyst
+    [[1.0,0.44,0.74],[1.0,0.82,0.44],[1.0,0.92,0.96],[0.92,0.28,0.58]], // Sakura Rose & Champagne
+    [[1.0,0.52,0.24],[1.0,0.88,0.34],[1.0,0.22,0.46],[1.0,0.96,0.84]], // Festive Sunset Ember
+    [[0.34,1.0,0.68],[1.0,0.86,0.38],[0.45,0.84,1.0],[1.0,0.98,0.90]], // Emerald & Starlight
+    [[1.0,0.34,0.52],[1.0,0.86,0.32],[0.38,0.94,1.0],[0.78,0.50,1.0]]  // Prism Celebration
+  ];
+  let fwPaletteIdx = 0;
+
+  // Dazzling Triple-Layer Peony + Golden Willow + Delayed Secondary Crackle Burst!
+  function spawnGorgeousFirework(cx, cy, cz, scale = 1.0, playSound = true) {
+    const pal = FW_PALETTES[fwPaletteIdx++ % FW_PALETTES.length];
+    if (playSound) musicBox.playFireworkBurst();
+
+    // Layer 1: Vivid Peony Chrysanthemum Shell (150 sparks)
+    for (let i = 0; i < 150; i++) {
+      if (fx.length >= FX_MAX) break;
+      const c = pal[i % pal.length];
+      const th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
+      const spd = (1.35 + Math.random()*1.45) * scale;
+      pushFx({ x:cx,y:cy,z:cz, vx:Math.sin(ph)*Math.cos(th)*spd, vy:Math.cos(ph)*spd+0.42, vz:Math.sin(ph)*Math.sin(th)*spd,
+        r:c[0]*2.15, g:c[1]*2.15, b:c[2]*2.15, life:0, maxLife:1.6+Math.random()*0.9, size:0.046+Math.random()*0.036, drag:0.968, grav:1.25, kind:'spark' });
+    }
+    // Layer 2: Trailing Golden Willow Arcs (75 long-lived drooping sparks)
+    for (let i = 0; i < 75; i++) {
+      if (fx.length >= FX_MAX) break;
+      const th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
+      const spd = (0.75 + Math.random()*0.95) * scale;
+      pushFx({ x:cx,y:cy,z:cz, vx:Math.sin(ph)*Math.cos(th)*spd, vy:Math.cos(ph)*spd+0.68, vz:Math.sin(ph)*Math.sin(th)*spd,
+        r:2.3, g:1.85, b:0.82, life:0, maxLife:2.1+Math.random()*1.0, size:0.038+Math.random()*0.026, drag:0.978, grav:1.65, kind:'spark' });
+    }
+    // Layer 3: Delayed Expanding Halo Ring + Twinkling Secondary Strobe Crackle (+220ms)
+    setTimeout(() => {
+      spawnSparkBurst(cx, cy, cz, 72, [pal[0], [1.0,0.98,0.92], pal[1]], 1.05 * scale, true);
+      if (playSound) musicBox.playTine(76 + (fwPaletteIdx % 5) * 2, 0.11, 1.1);
+    }, 220);
+  }
   function spawnSparkBurst(cx, cy, cz, count = 180, palette = null, speedScale = 1.0, ringMode = false) {
     const cols = palette || [curTheme.ribbon, curTheme.baubleA, curTheme.baubleB, [1.0,0.92,0.62], [0.58,0.94,1.0]];
     for (let i = 0; i < count; i++) {
@@ -1700,8 +1778,8 @@
     const img = g.getImageData(0, 0, c.width, c.height).data, pts = [];
     for (let y = 0; y < c.height; y += 4) for (let x = 0; x < c.width; x += 4) if (img[(y*c.width+x)*4] > 140) pts.push([x, y]);
     const step = Math.max(1, Math.floor(pts.length / 960)), aspect = fbW / Math.max(1, fbH);
-    const textScale = customScale || (aspect < 0.85 ? 0.0052 : 0.0074);
-    const textY = customY !== null ? customY : (aspect < 0.85 ? 2.44 : 2.45);
+    const textScale = customScale || (aspect < 0.75 ? 0.0062 : (aspect < 1.0 ? 0.0068 : 0.0074));
+    const textY = customY !== null ? customY : (aspect < 0.75 ? 2.68 : 2.45);
     const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
     for (let i = 0; i < pts.length; i += step) {
       if (fx.length >= FX_MAX) break;
@@ -1787,7 +1865,9 @@
   // =========================================================================
   // 9. V4 STATES: 2027 COUNTDOWN + MORPH + LANTERNS + 3D FROST + VIDEO RECORDER
   // =========================================================================
-  const cam = { yaw: 0.22, targetYaw: 0.22, velYaw: 0, pitch: 0.14, targetPitch: 0.14, velPitch: 0, dist: window.innerWidth < 680 ? 8.3 : 6.75, targetDist: window.innerWidth < 680 ? 8.3 : 6.75, autoRotate: true };
+  const isPortrait = () => window.innerHeight > window.innerWidth * 1.15;
+  const defaultCamDist = () => isPortrait() ? 10.6 : 6.75;
+  const cam = { yaw: 0.22, targetYaw: 0.22, velYaw: 0, pitch: 0.14, targetPitch: 0.14, velPitch: 0, dist: defaultCamDist(), targetDist: defaultCamDist(), autoRotate: true };
   let openTarget = 0, openFactor = 0, stormEnergy = 0, blowEnergy = 0, introProgress = 0;
   let globeRotation = 0, keySpinAngle = 0, lastVP = mat4Identity(), lastEye = [0, 1, 6], lastTarget = [0, 0.36, 0];
   let hoveredGiftIdx = -1, hoveredPolIdx = -1, focusedPolIdx = -1, pointerNormX = 0, pointerNormY = 0;
@@ -1816,7 +1896,7 @@
     }
     newYearCountdownRunning = true;
     $('btnNewYear').classList.add('active');
-    if (!musicBox.playing) { musicBox.setTrack(2); musicBox.start(); }
+    if (!musicBox.playing) { musicBox.setTrack(0); musicBox.start(); }
     showToast('🎆 2027 跨年倒计时开始！', 2800);
     [3, 2, 1].forEach((num, idx) => {
       setTimeout(() => {
@@ -1898,36 +1978,45 @@
     } else showToast('❄️ 已恢复六角冰晶雪花');
   }
 
-  // Built-in 60fps Synchronized Video+Audio Recorder (One-Click Xiaohongshu Export!)
+  // Built-in 60fps Synchronized Video+Audio Recorder (Prefers native MP4 when supported, fallback WebM!)
   let mediaRecorder = null, recChunks = [], isRecording = false;
   function startAutoRecordShow() {
     if (isRecording) { stopRecording(); stopDirectorMode(); return; }
     if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-      showToast('当前浏览器不支持内置录屏，已为你启动 16 秒纯净导演模式', 3200);
+      showToast('当前浏览器不支持内置录屏，已为你启动 18 秒纯净导演模式', 3200);
       startDirectorMode();
       return;
     }
     musicBox.ensure();
-    if (!musicBox.playing) { musicBox.setTrack(2); musicBox.start(); }
+    musicBox.setTrack(0); // 🧧 春节序曲·贺岁
+    if (!musicBox.playing) musicBox.start();
     const videoStream = canvas.captureStream(60);
     const tracks = [...videoStream.getVideoTracks()];
     if (musicBox.recDest && musicBox.recDest.stream) {
       tracks.push(...musicBox.recDest.stream.getAudioTracks());
     }
     const combined = new MediaStream(tracks);
-    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+    const mimeCandidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    const mime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
+    const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
     try {
       recChunks = [];
-      mediaRecorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 8000000 });
+      mediaRecorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 10000000 });
       mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
       mediaRecorder.onstop = () => {
         const blob = new Blob(recChunks, { type: mime });
         const a = document.createElement('a');
-        a.download = `LumiGlobe-2027-${Date.now().toString().slice(-6)}.webm`;
+        a.download = `LumiGlobe-2027-xiaohongshu.${ext}`;
         a.href = URL.createObjectURL(blob);
         a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        showToast('🎥 16秒高清带配乐视频已自动下载！可直接发小红书！', 3800);
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        showToast(`🎥 18秒高清带配乐视频 (.${ext}) 已自动下载！可直接发小红书！`, 4000);
       };
       mediaRecorder.start(200);
       isRecording = true;
@@ -1945,7 +2034,7 @@
     if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
   }
 
-  // 16-Second 2027 New Year Viral Director Script
+  // 18-Second 2027 New Year Viral Director Script (With Automated 3D Frost Heart Wipe + Gorgeous Fireworks!)
   let directorActive = false, directorTime = 0, directorFlags = {}, directorAutoRec = false;
   function startDirectorMode(withRec = false) {
     if (directorActive && !withRec) { stopDirectorMode(); return; }
@@ -1955,32 +2044,67 @@
     $('directorBar').classList.add('show'); $('btnDirector').classList.add('active');
     introProgress = 0.0; openTarget = 0; morph2027Target = 0; lanternsTarget = 0; heartModeTarget = 0;
     appState.themeIdx = 0; syncHeaderUI();
-    cam.targetDist = window.innerWidth < 680 ? 8.2 : 6.6; cam.targetPitch = 0.14;
-    if (!musicBox.playing) { musicBox.setTrack(2); musicBox.start(); }
+    cam.targetYaw = 0; cam.yaw = 0;
+    cam.targetDist = isPortrait() ? 10.6 : 6.6; cam.targetPitch = 0.14;
+    if (!musicBox.playing) { musicBox.setTrack(0); musicBox.start(); }
   }
   function stopDirectorMode() {
     if (!directorActive) return;
-    directorActive = false; isCharging = false; chargeLevel = 0;
+    directorActive = false; isCharging = false; chargeLevel = 0; frostTarget = 0; frostActive = false;
+    $('frostBar').classList.remove('show'); document.body.classList.remove('frost-writing');
     $('chargeHud').classList.remove('show'); $('directorBar').classList.remove('show');
     $('btnDirector').classList.remove('active'); $('btnExpand').classList.toggle('active', openTarget > 0.5);
     document.body.classList.remove('clean-mode');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if (directorAutoRec) { directorAutoRec = false; stopRecording(); }
-    else showToast('🎬 16秒 2027 跨年导演演示完成！');
+    else showToast('🎬 18秒 2027 跨年导演演示完成！');
   }
   function updateDirectorScript(dt) {
     if (!directorActive) return;
     directorTime += dt;
-    $('directorBar').style.width = `${Math.min(100, (directorTime / 16.0) * 100)}%`;
-    if (directorTime >= 2.1 && !directorFlags.cStart) { directorFlags.cStart = true; beginCharge(); cam.targetDist = window.innerWidth < 680 ? 7.4 : 5.9; }
-    if (directorTime >= 4.2 && !directorFlags.cRel) { directorFlags.cRel = true; chargeLevel = 0.96; releaseCharge(); cam.targetDist = window.innerWidth < 680 ? 8.6 : 7.0; }
-    if (directorTime >= 7.0 && !directorFlags.aurora) { directorFlags.aurora = true; appState.themeIdx = 1; syncHeaderUI(); musicBox.playChimeSparkle(76); }
-    if (directorTime >= 9.6 && !directorFlags.ny27) {
-      directorFlags.ny27 = true; openTarget = 0; $('btnExpand').classList.remove('active');
-      appState.themeIdx = 0; syncHeaderUI(); activate2027Celebration();
+    $('directorBar').style.width = `${Math.min(100, (directorTime / 18.0) * 100)}%`;
+
+    // 2.0s - 4.4s: 3D Frost condenses -> invisible magic stylus wipes a glowing heart on the glass!
+    if (directorTime >= 2.0 && !directorFlags.frostOn) {
+      directorFlags.frostOn = true; resetFrostMask(); frostTarget = 1.0; musicBox.playSnowWhoosh();
     }
-    if (directorTime >= 13.4 && !directorFlags.heart) { directorFlags.heart = true; heartModeTarget = 1; }
-    if (directorTime >= 16.0) stopDirectorMode();
+    if (directorTime >= 2.4 && directorTime <= 4.1) {
+      const t = (directorTime - 2.4) / 1.7, ang = t * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(ang), 3) / 16;
+      const hy = (13 * Math.cos(ang) - 5 * Math.cos(2*ang) - 2 * Math.cos(3*ang) - Math.cos(4*ang)) / 16;
+      const scrX = window.innerWidth * 0.5 + hx * Math.min(window.innerWidth, window.innerHeight) * 0.16;
+      const scrY = window.innerHeight * 0.44 - hy * Math.min(window.innerWidth, window.innerHeight) * 0.16;
+      const hit = raycastGlassSphere(scrX, scrY);
+      if (hit) wipeFrostAtUV(hit.u, hit.v, hit.world);
+    }
+    if (directorTime >= 4.4 && !directorFlags.frostOff) {
+      directorFlags.frostOff = true; frostTarget = 0.0; musicBox.playDissolveBell();
+    }
+    // 4.8s - 6.8s: Gravity Charge-Up!
+    if (directorTime >= 4.8 && !directorFlags.cStart) {
+      directorFlags.cStart = true; beginCharge(); cam.targetDist = isPortrait() ? 9.5 : 5.9;
+    }
+    // 6.8s: Full Supernova Release + Reindeer + Galaxy Ring!
+    if (directorTime >= 6.8 && !directorFlags.cRel) {
+      directorFlags.cRel = true; chargeLevel = 0.96; releaseCharge(); cam.targetDist = isPortrait() ? 11.4 : 7.0;
+    }
+    // 9.8s: Aurora Crystal Theme + Dazzling Sky Firework
+    if (directorTime >= 9.8 && !directorFlags.aurora) {
+      directorFlags.aurora = true; appState.themeIdx = 1; syncHeaderUI();
+      spawnGorgeousFirework(-1.3, 2.2, -0.3, 1.05, true);
+      setTimeout(() => spawnGorgeousFirework(1.3, 2.3, -0.2, 1.05, true), 360);
+    }
+    // 12.0s: 2027 New Year Crystal Morph + 32 Warm Sky Lanterns + Triple Fireworks!
+    if (directorTime >= 12.0 && !directorFlags.ny27) {
+      directorFlags.ny27 = true; openTarget = 0; $('btnExpand').classList.remove('active');
+      appState.themeIdx = 0; syncHeaderUI(); cam.targetDist = isPortrait() ? 10.6 : 6.75; activate2027Celebration();
+    }
+    // 15.6s: Romantic Heart Snow + Finale Fireworks!
+    if (directorTime >= 15.6 && !directorFlags.heart) {
+      directorFlags.heart = true; heartModeTarget = 1;
+      spawnGorgeousFirework(0.0, 2.25, -0.4, 1.15, true);
+    }
+    if (directorTime >= 18.0) stopDirectorMode();
   }
 
   // Wish Slip, Polaroid Focus & Helpers
@@ -2078,7 +2202,7 @@
     if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activePointers.size === 2) {
       const pts = Array.from(activePointers.values()), d = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
-      if (pinchStartDist > 0) { cam.targetDist = Math.max(3.8, Math.min(10.8, cam.targetDist*(pinchStartDist/Math.max(10,d)))); pinchStartDist = d; }
+      if (pinchStartDist > 0) { cam.targetDist = Math.max(3.8, Math.min(14.0, cam.targetDist*(pinchStartDist/Math.max(10,d)))); pinchStartDist = d; }
       return;
     }
     if (dragging) {
@@ -2129,16 +2253,21 @@
             showWishSlip(g.wishIdx, [(g.x*cr-g.z*sr)*exp, g.y+0.15, (g.x*sr+g.z*cr)*exp]);
           } else if (hit && hit.kind === 'polaroid') focusPolaroidIn3D(hit.idx);
           else {
-            const tp = getFrontOfCameraPos(3.0, -pointerNormY * 1.0);
-            spawnSparkBurst(tp[0]+pointerNormX*1.3, tp[1], tp[2], 65, null, 0.65, true);
-            musicBox.playTine(72 + Math.floor(Math.random()*12), 0.13, 1.35);
+            // Tap anywhere -> launch a dazzling 3-layer luxury firework right at click spot!
+            const aspect = fbW / Math.max(1, fbH), spanX = aspect < 0.85 ? 1.85 : 3.2;
+            const tp = getFrontOfCameraPos(3.6, -pointerNormY * 1.55);
+            const rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
+            const fxX = tp[0] + rightX * pointerNormX * spanX;
+            const fxY = Math.max(-0.2, tp[1]);
+            const fxZ = tp[2] + rightZ * pointerNormX * spanX;
+            spawnGorgeousFirework(fxX, fxY, fxZ, 0.95, true);
           }
         }
       }
       dragging = false;
     }
   });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); cam.targetDist = Math.max(3.8, Math.min(10.8, cam.targetDist + e.deltaY * 0.004)); }, { passive: false });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); cam.targetDist = Math.max(3.8, Math.min(14.0, cam.targetDist + e.deltaY * 0.004)); }, { passive: false });
 
   let lastShakeTs = 0;
   window.addEventListener('devicemotion', e => {
@@ -2378,7 +2507,7 @@
     lastEye = eye; lastTarget = target;
     let fxD = target[0]-eye[0], fyD = target[1]-eye[1], fzD = target[2]-eye[2], fl = Math.hypot(fxD,fyD,fzD) || 1;
     fxD/=fl; fyD/=fl; fzD/=fl;
-    const focusDist = window.innerWidth < 680 ? 2.55 : 2.10;
+    const focusDist = isPortrait() ? 3.2 : 2.10;
     const focusSpot = [eye[0]+fxD*focusDist, eye[1]+fyD*focusDist+0.04, eye[2]+fzD*focusDist];
 
     for (let i = 0; i < polaroids.length; i++) {
@@ -2419,7 +2548,7 @@
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i]; r.t += dt; const u = Math.min(1, r.t / r.dur), ease = 1 - Math.pow(1 - u, 2.2);
       pushFx({ x:r.x+(r.tx-r.x)*ease, y:r.y+(r.ty-r.y)*ease, z:r.z+(r.tz-r.z)*ease, vx:(Math.random()-0.5)*0.2, vy:-0.3, vz:(Math.random()-0.5)*0.2, r:2.0,g:1.7,b:1.1, life:0, maxLife:0.35, size:0.048, drag:0.94, grav:0.4, kind:'spark' });
-      if (u >= 1) { musicBox.playFireworkBurst(); spawnSparkBurst(r.tx,r.ty,r.tz,210,null,1.05,r.ringStyle); spawnSparkBurst(r.tx,r.ty,r.tz,80,[[1,0.96,0.88],curTheme.ribbon],0.55,false); rockets.splice(i,1); }
+      if (u >= 1) { spawnGorgeousFirework(r.tx, r.ty, r.tz, 1.08, true); rockets.splice(i,1); }
     }
 
     let pIdx = 0;
