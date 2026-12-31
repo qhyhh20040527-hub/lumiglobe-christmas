@@ -1860,7 +1860,7 @@
     const bw = Math.max(1, Math.floor(w*0.45)), bh = Math.max(1, Math.floor(h*0.45));
     fboBloomA = makeFBO(bw, bh, false); fboBloomB = makeFBO(bw, bh, false);
   }
-  window.addEventListener('resize', resize); resize();
+  window.addEventListener('resize', () => { resize(); cam.targetDist = defaultCamDist(); }); resize();
 
   // =========================================================================
   // 9. V4 STATES: 2027 COUNTDOWN + MORPH + LANTERNS + 3D FROST + VIDEO RECORDER
@@ -2488,8 +2488,11 @@
       }
       // Pause auto-rotate when Frost Writing or showing 2027 sculpture clearly!
       if (cam.autoRotate && focusedPolIdx < 0 && !frostActive) {
-        const rate = morph2027 > 0.5 ? 0.05 : (0.14 + stormEnergy*0.28 + openFactor*0.08 + chargeLevel*0.45);
-        cam.targetYaw += dt * rate;
+        if (morph2027 > 0.5) {
+          cam.targetYaw = Math.sin(timeSec * 0.55) * 0.24;
+        } else {
+          cam.targetYaw += dt * (0.14 + stormEnergy*0.28 + openFactor*0.08 + chargeLevel*0.45);
+        }
       }
     }
     cam.yaw = damp(cam.yaw, cam.targetYaw, 8.5, dt);
